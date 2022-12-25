@@ -76,3 +76,52 @@ const siteInfo = {
 - 예를 들어 `주소\login`의 폴더는 `.\src\pages\login\`이다.
 - 각 Page 폴더의 `Index.tsx`는 각 path에 접속했을 때 보이는 화면이다.  
   (컴포넌트이므로 대문자를 사용했습니다.)
+
+### 3. `Error` 핸들링
+
+- form에 사용하는 error를 다음과 같이 핸들링합니다.
+
+#### fieldErrors
+- fieldErrors는 `.\src\utils\form\formErrorList.ts`에 위치하고 있습니다.
+- fieldErrors는 사용자에게 보여줄 에러들의 목록입니다.
+- fieldErrors는 FieldErrors의 타입을 가집니다.
+
+#### FieldErrors
+- FieldErrors는 `.\src\models\form.ts`에 위치하고 있습니다.
+- FieldErrors는 FieldError[]의 타입을 가집니다.
+
+#### FieldError
+- FieldError는 `field`, `type`, `message`, `show`의 하위 속성을 가지고 있습니다.
+
+
+### 코드
+- fieldErrors : `.\src\utils\form\formErrorList.ts`
+```jsx
+import { FieldErrors } from "../../models/form";
+
+export const fieldErrors: FieldErrors = {
+  email: [
+    {
+      field: "email",
+      type: "required",
+      message: "이메일을 입력하세요.",
+      show: true,
+    },
+  ],
+  password: [
+    {
+      field: "password",
+      type: "required",
+      message: "비밀번호를 입력하세요.",
+      show: true,
+    },
+  ],
+};
+```
+
+25일 작업 정리할 사항
+- InputBox 컴포넌트 분리
+- vaildateUser (yup코드)는 `.\src\utils\form\vaildateUser.ts`에 있음
+- inputFocus style 추가
+- layout에 반응형 적용
+- theme에 세부 내용 추가 (typography, FontSizes, FontWeights)
