@@ -4,7 +4,15 @@
 
 - Page에는 각 route의 기능을 제외한, 페이지의 구조가 위치해 있습니다.
 
-- 기본 구조는 다음과 같습니다.
+- DefaultLayout과 HelmetComponent가 위치하고 있습니다.
+
+- HelmetComponent에 SEO를 위한 정보가 담겨 있는 siteInfo 객체를 전달합니다.
+
+- (마이그레이션을 고려) Next와 유사한 폴더 구조입니다.
+
+### 코드
+
+- `.\src\pages\login\Index.tsx`
 ```jsx
 function 페이지명() {
   return (
@@ -16,10 +24,6 @@ function 페이지명() {
 }
 ```
 
-- DefaultLayout과 HelmetComponent가 위치하고 있습니다.
-
-- SEO를 위한 정보가 담겨 있는 siteInfo 객체를 HelmetComponent에 전달합니다.
-
 ```jsx
 const siteInfo = {
   title: "로그인",
@@ -28,3 +32,11 @@ const siteInfo = {
   url: "http://배포주소/login",
 };
 ```
+
+### 상세
+
+- 각 Page는 Pages 폴더내에 위치한다. 
+- 각 Page명은 url의 첫 번째 pathname이다. 이를 소문자 폴더명으로 한다.  
+- 예를 들어 `주소\login`의 폴더는 `.\src\pages\login\`이다.
+- 각 Page 폴더의 `Index.tsx`는 각 path에 접속했을 때 보이는 화면이다.  
+  (컴포넌트이므로 대문자를 사용했습니다.)
