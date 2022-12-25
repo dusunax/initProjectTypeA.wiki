@@ -94,7 +94,7 @@ const siteInfo = {
 - FieldError는 `field`, `type`, `message`, `show`의 하위 속성을 가지고 있습니다.
 
 
-### 코드
+#### 코드
 - fieldErrors : `.\src\utils\form\formErrorList.ts`
 ```jsx
 import { FieldErrors } from "../../models/form";
